@@ -46,9 +46,8 @@
   /* Daftar situs. Setiap buat(q, P, R) mengembalikan URL; P = tanggal pergi, R = tanggal pulang atau null. */
   var SITUS = [
     { id: 'google', nama: 'Google Flights', buat: function (q, P, R) {
-      var teks = 'Flights from ' + q.asal + ' to ' + q.tujuan + ' on ' + iso(P) + (R ? ' through ' + iso(R) : ' one way') +
-        ' ' + (q.dewasa + q.anak + q.bayi) + ' passengers ' + { economy: 'economy', premium: 'premium economy', business: 'business class', first: 'first class' }[q.kelas];
-      return 'https://www.google.com/travel/flights?q=' + e(teks) + '&hl=id&gl=ID&curr=IDR';
+      // Parameter tfs (protobuf base64) memisahkan dewasa/anak/bayi; teks "N passengers" membuat semua jadi dewasa.
+      return 'https://www.google.com/travel/flights/search?tfs=' + e(googleTfs(q, P, R)) + '&hl=id&gl=ID&curr=IDR';
     } },
     { id: 'traveloka', nama: 'Traveloka', buat: function (q, P, R) {
       var sc = { economy: 'ECONOMY', premium: 'PREMIUM_ECONOMY', business: 'BUSINESS', first: 'FIRST' }[q.kelas];
@@ -97,6 +96,26 @@
         '&options=' + e('cabinclass:' + k) + '&mode=search';
     } }
   ];
+
+  /* Google Flights tfs: Info{ 3: FlightData (berulang), 8: penumpang (1 dewasa, 2 anak, 4 bayi dipangku),
+     9: kursi (1 ekonomi, 2 ekonomi premium, 3 bisnis, 4 utama), 19: perjalanan (1 pulang-pergi, 2 sekali jalan) },
+     FlightData{ 2: tanggal, 13: Bandara asal, 14: Bandara tujuan }, Bandara{ 2: kode IATA }. */
+  function pbVarint(n) { var o = []; while (n > 127) { o.push((n & 127) | 128); n = Math.floor(n / 128); } o.push(n); return o; }
+  function pbTeks(no, s) { var b = []; for (var i = 0; i < s.length; i++) b.push(s.charCodeAt(i) & 255); return pbPesan(no, b); }
+  function pbPesan(no, b) { return pbVarint(no * 8 + 2).concat(pbVarint(b.length), b); }
+  function pbAngka(no, n) { return pbVarint(no * 8).concat(pbVarint(n)); }
+  function googleTfs(q, P, R) {
+    function leg(t, dari, ke) { return pbPesan(3, pbTeks(2, iso(t)).concat(pbPesan(13, pbTeks(2, dari)), pbPesan(14, pbTeks(2, ke)))); }
+    var b = leg(P, q.asal, q.tujuan);
+    if (R) b = b.concat(leg(R, q.tujuan, q.asal));
+    var i;
+    for (i = 0; i < q.dewasa; i++) b = b.concat(pbAngka(8, 1));
+    for (i = 0; i < q.anak; i++) b = b.concat(pbAngka(8, 2));
+    for (i = 0; i < q.bayi; i++) b = b.concat(pbAngka(8, 4));
+    b = b.concat(pbAngka(9, { economy: 1, premium: 2, business: 3, first: 4 }[q.kelas]), pbAngka(19, R ? 1 : 2));
+    var s = ''; for (i = 0; i < b.length; i++) s += String.fromCharCode(b[i]);
+    return btoa(s);
+  }
 
   /* Kebutuhan login per situs. masuk = halaman resmi tempat pengguna login sendiri di perambannya.
      Aplikasi tidak pernah meminta, menerima, atau menyimpan kata sandi. */
