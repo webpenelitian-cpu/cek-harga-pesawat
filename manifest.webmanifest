@@ -1,0 +1,16 @@
+{
+  "name": "Cek Harga Pesawat",
+  "short_name": "Harga Pesawat",
+  "description": "Satu pencarian tiket pesawat, dibuka di 9 situs resmi: Google Flights, Traveloka, tiket.com, Booking.com, Skyscanner, Trip.com, KAYAK, momondo, Expedia.",
+  "lang": "id",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f6f7f9",
+  "theme_color": "#0b5cad",
+  "icons": [
+    { "src": "ikon/ikon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "ikon/ikon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "ikon/ikon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
