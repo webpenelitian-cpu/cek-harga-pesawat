@@ -130,7 +130,7 @@
           if (!j || j.ok !== true || typeof j.harga !== 'number' || !(j.harga > 0)) { ket.textContent = (j && j.pesan) || 'Harga tidak tersedia. Buka Google Flights manual.'; return; }
           inp.value = String(j.harga);
           var s = muat(); s.harga = s.harga || {}; s.harga.google = j.harga;
-          s.otomatis = { google: { harga: j.harga, maskapai: (j.maskapai || []).slice(0, 3).map(String), berangkat: String(j.berangkat || ''), tiba: String(j.tiba || ''), transit: Number(j.transit) || 0, diambil: String(j.diambil || ''), kunciCari: s.kunciCari } };
+          s.otomatis = { google: { harga: j.harga, maskapai: (j.maskapai || []).slice(0, 3).map(String), berangkat: String(j.berangkat || ''), tiba: String(j.tiba || ''), transit: Number(j.transit) || 0, diambil: String(j.diambil || ''), penumpang: (Number(q.dewasa) || 0) + (Number(q.anak) || 0) + (Number(q.bayi) || 0), kunciCari: s.kunciCari } };
           simpan(s); ket.textContent = keteranganHarga(s.otomatis.google); tampilPeringkat();
         })
         .catch(function () { ket.textContent = 'Server harga laptop tidak terhubung. Buka Google Flights manual.'; })
@@ -139,7 +139,7 @@
     li.appendChild(b); li.appendChild(ket);
   }
   function keteranganHarga(d) {
-    return 'Otomatis: ' + C.rupiah(d.harga) + ' total · ' + (d.maskapai.join(', ') || 'maskapai ?') + ' · ' + d.berangkat + '–' + d.tiba +
+    return 'Otomatis: ' + C.rupiah(d.harga) + (d.penumpang ? ' total untuk ' + d.penumpang + ' penumpang' : ' total') + ' · ' + (d.maskapai.join(', ') || 'maskapai ?') + ' · ' + d.berangkat + '–' + d.tiba +
       ' · ' + (d.transit ? d.transit + ' transit' : 'langsung') + ' · diambil ' + d.diambil;
   }
   if (location.protocol === 'http:' && (location.hostname === '127.0.0.1' || location.hostname === 'localhost')) {
