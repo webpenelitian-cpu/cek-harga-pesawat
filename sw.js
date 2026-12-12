@@ -4,8 +4,8 @@
    github.io, jadi hanya cache berawalan AWALAN yang boleh dihapus. */
 'use strict';
 var AWALAN = 'chp-';
-var VERSI = 'chp-ab9de9d';
-var BERKAS = ['./', 'index.html', 'css/gaya.css', 'js/bandara.js', 'js/situs.js', 'js/app.js', 'manifest.webmanifest',
+var VERSI = 'chp-dbb7e33';
+var BERKAS = ['./', 'index.html', 'vendor/desain/tema.js', 'vendor/desain/desain.min.css', 'css/gaya.css', 'js/bandara.js', 'js/situs.js', 'js/app.js', 'manifest.webmanifest',
   'ikon/ikon-192.png', 'ikon/ikon-512.png', 'ikon/ikon-maskable-512.png', 'ikon/apple-touch-icon.png'];
 
 self.addEventListener('install', function (ev) {

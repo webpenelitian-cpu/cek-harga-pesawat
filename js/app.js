@@ -48,9 +48,9 @@
     C.SITUS.forEach(function (s) {
       var li = el('li'); li.appendChild(el('strong', s.nama));
       li.appendChild(el('span', s.login.wajib ? ' Wajib login.' : ' Tidak wajib login untuk cek harga.', s.login.wajib ? 'wajib' : 'bebas'));
-      li.appendChild(el('span', ' ' + s.login.catatan + ' ', 'kecil'));
-      var lab = el('label', 'Akun yang login di sini ', 'kecil');
-      var inp = document.createElement('input'); inp.maxLength = 80; inp.autocomplete = 'off'; inp.placeholder = 'mis. email/nama akun (tanpa kata sandi)';
+      li.appendChild(el('span', ' ' + s.login.catatan + ' ', 'kecil redup'));
+      var lab = el('label', 'Akun yang login di sini ', 'kecil redup');
+      var inp = document.createElement('input'); inp.className = 'isian'; inp.maxLength = 80; inp.autocomplete = 'off'; inp.placeholder = 'mis. email/nama akun (tanpa kata sandi)';
       inp.setAttribute('aria-label', 'Akun yang login di ' + s.nama);
       inp.value = label[s.id] || '';
       inp.addEventListener('change', function () { var d = muat(); d.login = d.login || {}; var v = inp.value.trim(); if (v) d.login[s.id] = v; else delete d.login[s.id]; simpan(d); });
@@ -97,8 +97,8 @@
       if (!aman(t.url)) return;
       var li = el('li');
       li.appendChild(tautanBaru(t.url, 'Cek di ' + t.nama));
-      var lab = el('label', 'Harga termurah (Rp) ', 'kecil');
-      var inp = document.createElement('input'); inp.type = 'number'; inp.min = '1'; inp.step = '1000'; inp.inputMode = 'numeric';
+      var lab = el('label', 'Harga termurah (Rp) ', 'kecil redup');
+      var inp = document.createElement('input'); inp.className = 'isian'; inp.type = 'number'; inp.min = '1'; inp.step = '1000'; inp.inputMode = 'numeric';
       inp.setAttribute('aria-label', 'Harga termurah di ' + t.nama);
       if (catatan[t.id]) inp.value = catatan[t.id];
       inp.addEventListener('change', function () { var s = muat(); s.harga = s.harga || {}; var n = Number(inp.value); if (n > 0) s.harga[t.id] = n; else delete s.harga[t.id]; simpan(s); tampilPeringkat(); });
@@ -116,8 +116,8 @@
   // --- Harga otomatis Google Flights: hanya bila halaman disajikan server laptop (127.0.0.1/localhost) ---
   var serverHarga = false;
   function tombolOtomatis(li, inp) {
-    var b = el('button', 'Ambil harga Google Flights'); b.type = 'button';
-    var ket = el('span', '', 'kecil'); ket.setAttribute('role', 'status');
+    var b = el('button', 'Ambil harga Google Flights', 'tombol'); b.type = 'button';
+    var ket = el('span', '', 'kecil redup'); ket.setAttribute('role', 'status');
     var d = (muat().otomatis || {}).google;
     if (d && d.kunciCari === muat().kunciCari) ket.textContent = keteranganHarga(d);
     b.addEventListener('click', function () {
@@ -154,7 +154,7 @@
     var tb = $('peringkat'); tb.textContent = '';
     if (!urut.length) { var tr = el('tr'); var td = el('td', 'Belum ada harga dicatat.'); td.colSpan = 3; tr.appendChild(td); tb.appendChild(tr); return; }
     urut.forEach(function (c, i) {
-      var tr = el('tr', null, i === 0 ? 'termurah' : ''); tr.appendChild(el('td', String(i + 1))); tr.appendChild(el('td', nama[c.id])); tr.appendChild(el('td', C.rupiah(c.harga))); tb.appendChild(tr);
+      var tr = el('tr', null, i === 0 ? 'termurah' : ''); tr.appendChild(el('td', String(i + 1))); tr.appendChild(el('td', nama[c.id])); tr.appendChild(el('td', C.rupiah(c.harga), 'angka')); tb.appendChild(tr);
     });
   }
 

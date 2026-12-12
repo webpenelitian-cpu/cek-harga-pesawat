@@ -1,80 +1,87 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="id" data-aplikasi="cek-harga-pesawat">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; manifest-src 'self'; worker-src 'self'; connect-src 'self'; form-action 'none'; base-uri 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="description" content="Satu pencarian tiket pesawat, dibuka di 9 situs resmi.">
-<meta name="theme-color" content="#0b5cad">
+<meta name="theme-color" content="#0E7490">
 <title>Cek Harga Pesawat</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="ikon/ikon-192.png" type="image/png">
 <link rel="apple-touch-icon" href="ikon/apple-touch-icon.png">
+<script src="vendor/desain/tema.js" data-kunci="chp:tema"></script>
+<link rel="stylesheet" href="vendor/desain/desain.min.css">
 <link rel="stylesheet" href="css/gaya.css">
 </head>
 <body>
-<main>
-  <header>
-    <h1>Cek Harga Pesawat</h1>
-    <p class="kecil">Satu pencarian, dibuka di 9 situs resmi: Google Flights, Traveloka, tiket.com, Booking.com, Skyscanner, Trip.com, KAYAK, momondo, Expedia. Harga dibaca di situs aslinya. Di aplikasi laptop, harga termurah Google Flights bisa diambil otomatis (satu permintaan per klik); situs lain tetap dicatat manual.</p>
+<a class="lompat" href="#konten">Lompat ke isi</a>
+<svg class="sprite" width="0" height="0" aria-hidden="true" focusable="false"><symbol id="i-matahari" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M5.6 18.4L7 17M17 7l1.4-1.4"/></symbol><symbol id="i-bulan" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></symbol></svg>
+<main id="konten">
+  <header class="kepala-app">
+    <div class="baris-judul">
+      <h1>Cek Harga Pesawat</h1>
+      <button type="button" class="tombol polos ikon-saja" data-tema-tombol aria-pressed="false" aria-label="Tema gelap"><svg class="ikon" aria-hidden="true"><use href="#i-bulan"/></svg></button>
+    </div>
+    <p class="kecil redup">Satu pencarian, dibuka di 9 situs resmi: Google Flights, Traveloka, tiket.com, Booking.com, Skyscanner, Trip.com, KAYAK, momondo, Expedia. Harga dibaca di situs aslinya. Di aplikasi laptop, harga termurah Google Flights bisa diambil otomatis (satu permintaan per klik); situs lain tetap dicatat manual.</p>
   </header>
 
-  <section aria-labelledby="judulAkun">
+  <section class="kartu" aria-labelledby="judulAkun">
     <h2 id="judulAkun">Akun</h2>
-    <div class="baris">
-      <label>Akun aktif<select id="akun"></select></label>
-      <label>Akun baru<input id="namaAkun" maxlength="40" autocomplete="off" placeholder="mis. Pribadi, Kantor"></label>
-      <button type="button" id="tambahAkun">Tambah &amp; pakai</button>
-      <button type="button" id="hapusAkun">Hapus akun ini</button>
+    <div class="lajur">
+      <label>Akun aktif<select id="akun" class="isian"></select></label>
+      <label>Akun baru<input class="isian" id="namaAkun" maxlength="40" autocomplete="off" placeholder="mis. Pribadi, Kantor"></label>
+      <button type="button" class="tombol" id="tambahAkun">Tambah &amp; pakai</button>
+      <button type="button" class="tombol" id="hapusAkun">Hapus akun ini</button>
     </div>
-    <p class="kecil">Setiap akun punya pencarian, catatan harga, dan daftar login sendiri. Sesi login situs tersimpan di peramban, jadi agar dua akun bisa login bersamaan tanpa tercampur, buka aplikasi ini di profil Edge terpisah untuk tiap akun (Edge → ikon profil → Tambah profil).</p>
+    <p class="kecil redup">Setiap akun punya pencarian, catatan harga, dan daftar login sendiri. Sesi login situs tersimpan di peramban, jadi agar dua akun bisa login bersamaan tanpa tercampur, buka aplikasi ini di profil Edge terpisah untuk tiap akun (Edge → ikon profil → Tambah profil).</p>
   </section>
 
-  <form id="cari" novalidate>
-    <div class="baris">
-      <label>Dari (kode IATA)<input id="asal" list="bandara" maxlength="3" autocomplete="off" required placeholder="CGK"></label>
-      <button type="button" id="tukar" aria-label="Tukar asal dan tujuan" title="Tukar">⇄</button>
-      <label>Ke (kode IATA)<input id="tujuan" list="bandara" maxlength="3" autocomplete="off" required placeholder="DPS"></label>
+  <form id="cari" class="kartu" novalidate>
+    <div class="lajur">
+      <label>Dari (kode IATA)<input class="isian" id="asal" list="bandara" maxlength="3" autocomplete="off" required placeholder="CGK"></label>
+      <button type="button" class="tombol" id="tukar" aria-label="Tukar asal dan tujuan" title="Tukar">⇄</button>
+      <label>Ke (kode IATA)<input class="isian" id="tujuan" list="bandara" maxlength="3" autocomplete="off" required placeholder="DPS"></label>
     </div>
-    <div class="baris">
-      <label>Tanggal pergi<input id="pergi" type="date" required></label>
-      <label>Tanggal pulang <span class="kecil">(kosongkan untuk sekali jalan)</span><input id="pulang" type="date"></label>
+    <div class="lajur">
+      <label>Tanggal pergi<input class="isian" id="pergi" type="date" required></label>
+      <label>Tanggal pulang <span class="kecil redup">(kosongkan untuk sekali jalan)</span><input class="isian" id="pulang" type="date"></label>
     </div>
-    <div class="baris">
-      <label>Dewasa<input id="dewasa" type="number" min="1" max="9" value="1"></label>
-      <label>Anak (2–11 th)<input id="anak" type="number" min="0" max="8" value="0"></label>
-      <label>Bayi (&lt;2 th)<input id="bayi" type="number" min="0" max="9" value="0"></label>
-      <label>Kelas<select id="kelas"><option value="economy">Ekonomi</option><option value="premium">Ekonomi Premium</option><option value="business">Bisnis</option><option value="first">Utama</option></select></label>
+    <div class="lajur">
+      <label>Dewasa<input class="isian" id="dewasa" type="number" min="1" max="9" value="1"></label>
+      <label>Anak (2–11 th)<input class="isian" id="anak" type="number" min="0" max="8" value="0"></label>
+      <label>Bayi (&lt;2 th)<input class="isian" id="bayi" type="number" min="0" max="9" value="0"></label>
+      <label>Kelas<select id="kelas" class="isian"><option value="economy">Ekonomi</option><option value="premium">Ekonomi Premium</option><option value="business">Bisnis</option><option value="first">Utama</option></select></label>
     </div>
-    <div id="galat" role="alert" class="galat" hidden></div>
-    <button type="submit" class="utama">Buat tautan pencarian</button>
+    <div id="galat" role="alert" class="pesan-ruas" hidden></div>
+    <button type="submit" class="tombol utama">Buat tautan pencarian</button>
   </form>
 
-  <section id="hasil" hidden aria-live="polite">
+  <section id="hasil" class="kartu" hidden aria-live="polite">
     <h2>Hasil di tiap situs</h2>
-    <p class="kecil">Buka satu per satu, atau semua sekaligus. Bila peramban memblokir pop-up, izinkan untuk aplikasi ini.</p>
-    <button type="button" id="bukaSemua">Buka semua situs</button>
+    <p class="kecil redup">Buka satu per satu, atau semua sekaligus. Bila peramban memblokir pop-up, izinkan untuk aplikasi ini.</p>
+    <button type="button" class="tombol" id="bukaSemua">Buka semua situs</button>
     <p id="infoOtomatis" class="kecil" hidden></p>
     <ul id="daftar"></ul>
   </section>
 
-  <section id="catatan" hidden>
+  <section id="catatan" class="kartu" hidden>
     <h2>Catat harga yang Anda temukan</h2>
-    <p class="kecil">Ketik harga termurah dari tiap situs (total semua penumpang, Rupiah). Daftar diurutkan dari yang termurah. Hanya tersimpan di peramban ini.</p>
-    <table><thead><tr><th>Peringkat</th><th>Situs</th><th>Harga</th></tr></thead><tbody id="peringkat"></tbody></table>
-    <button type="button" id="hapusCatatan">Kosongkan catatan</button>
+    <p class="kecil redup">Ketik harga termurah dari tiap situs (total semua penumpang, Rupiah). Daftar diurutkan dari yang termurah. Hanya tersimpan di peramban ini.</p>
+    <table class="tabel"><thead><tr><th>Peringkat</th><th>Situs</th><th class="angka">Harga</th></tr></thead><tbody id="peringkat"></tbody></table>
+    <button type="button" class="tombol" id="hapusCatatan">Kosongkan catatan</button>
   </section>
 
-  <section>
+  <section class="kartu">
     <h2>Perlu login?</h2>
-    <p class="kecil">Untuk <strong>mengecek harga, tidak ada situs yang wajib login</strong>. Login baru dibutuhkan saat memesan, atau untuk promo, poin, dan peringatan harga. Tombol "Masuk" membuka halaman resmi situs di peramban Anda; aplikasi ini tidak pernah meminta atau menyimpan kata sandi.</p>
+    <p class="kecil redup">Untuk <strong>mengecek harga, tidak ada situs yang wajib login</strong>. Login baru dibutuhkan saat memesan, atau untuk promo, poin, dan peringatan harga. Tombol "Masuk" membuka halaman resmi situs di peramban Anda; aplikasi ini tidak pernah meminta atau menyimpan kata sandi.</p>
     <ul id="loginDaftar"></ul>
   </section>
 </main>
 <datalist id="bandara"></datalist>
-<script src="js/bandara.js"></script>
-<script src="js/situs.js"></script>
-<script src="js/app.js"></script>
+<script src="js/bandara.js" defer></script>
+<script src="js/situs.js" defer></script>
+<script src="js/app.js" defer></script>
 </body>
 </html>
