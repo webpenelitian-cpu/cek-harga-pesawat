@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; manifest-src 'self'; worker-src 'self'; form-action 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; manifest-src 'self'; worker-src 'self'; connect-src 'self'; form-action 'none'; base-uri 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="description" content="Satu pencarian tiket pesawat, dibuka di 9 situs resmi.">
 <meta name="theme-color" content="#0b5cad">
@@ -17,7 +17,7 @@
 <main>
   <header>
     <h1>Cek Harga Pesawat</h1>
-    <p class="kecil">Satu pencarian, dibuka di 9 situs resmi: Google Flights, Traveloka, tiket.com, Booking.com, Skyscanner, Trip.com, KAYAK, momondo, Expedia. Harga dibaca langsung di situs aslinya; aplikasi ini tidak mengambil atau mengarang harga.</p>
+    <p class="kecil">Satu pencarian, dibuka di 9 situs resmi: Google Flights, Traveloka, tiket.com, Booking.com, Skyscanner, Trip.com, KAYAK, momondo, Expedia. Harga dibaca di situs aslinya. Di aplikasi laptop, harga termurah Google Flights bisa diambil otomatis (satu permintaan per klik); situs lain tetap dicatat manual.</p>
   </header>
 
   <section aria-labelledby="judulAkun">
@@ -55,12 +55,13 @@
     <h2>Hasil di tiap situs</h2>
     <p class="kecil">Buka satu per satu, atau semua sekaligus. Bila peramban memblokir pop-up, izinkan untuk aplikasi ini.</p>
     <button type="button" id="bukaSemua">Buka semua situs</button>
+    <p id="infoOtomatis" class="kecil" hidden></p>
     <ul id="daftar"></ul>
   </section>
 
   <section id="catatan" hidden>
     <h2>Catat harga yang Anda temukan</h2>
-    <p class="kecil">Ketik harga termurah dari tiap situs (total, Rupiah). Daftar diurutkan dari yang termurah. Hanya tersimpan di peramban ini.</p>
+    <p class="kecil">Ketik harga termurah dari tiap situs (total semua penumpang, Rupiah). Daftar diurutkan dari yang termurah. Hanya tersimpan di peramban ini.</p>
     <table><thead><tr><th>Peringkat</th><th>Situs</th><th>Harga</th></tr></thead><tbody id="peringkat"></tbody></table>
     <button type="button" id="hapusCatatan">Kosongkan catatan</button>
   </section>

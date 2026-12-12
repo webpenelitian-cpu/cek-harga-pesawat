@@ -4,7 +4,7 @@
    github.io, jadi hanya cache berawalan AWALAN yang boleh dihapus. */
 'use strict';
 var AWALAN = 'chp-';
-var VERSI = 'chp-13d0479';
+var VERSI = 'chp-bdac15f';
 var BERKAS = ['./', 'index.html', 'css/gaya.css', 'js/bandara.js', 'js/situs.js', 'js/app.js', 'manifest.webmanifest',
   'ikon/ikon-192.png', 'ikon/ikon-512.png', 'ikon/ikon-maskable-512.png', 'ikon/apple-touch-icon.png'];
 
@@ -21,7 +21,7 @@ self.addEventListener('activate', function (ev) {
 // Jaringan dulu (versi terbaru), cadangan dari cache saat luring.
 self.addEventListener('fetch', function (ev) {
   var r = ev.request, u = new URL(r.url);
-  if (r.method !== 'GET' || u.origin !== self.location.origin) return;
+  if (r.method !== 'GET' || u.origin !== self.location.origin || u.pathname.indexOf('/api/') >= 0) return;
   var kunci = u.origin + u.pathname; // tanpa query: ?cek= dari skrip terbit tidak menumpuk
   ev.respondWith(fetch(r).then(function (res) {
     if (res && res.ok && res.type === 'basic') {

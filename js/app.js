@@ -104,9 +104,47 @@
       inp.addEventListener('change', function () { var s = muat(); s.harga = s.harga || {}; var n = Number(inp.value); if (n > 0) s.harga[t.id] = n; else delete s.harga[t.id]; simpan(s); tampilPeringkat(); });
       lab.appendChild(inp); li.appendChild(lab);
       if (!t.login.wajib) li.appendChild(el('span', 'Tanpa login', 'bebas'));
+      if (t.id === 'google' && serverHarga) tombolOtomatis(li, inp);
       ul.appendChild(li);
     });
     $('hasil').hidden = false; $('catatan').hidden = false; tampilPeringkat();
+    var info = $('infoOtomatis');
+    info.textContent = serverHarga ? 'Harga Google Flights bisa diambil otomatis (satu permintaan per klik, disimpan 10 menit).' : 'Harga otomatis Google Flights hanya tersedia di aplikasi laptop.';
+    info.hidden = false;
+  }
+
+  // --- Harga otomatis Google Flights: hanya bila halaman disajikan server laptop (127.0.0.1/localhost) ---
+  var serverHarga = false;
+  function tombolOtomatis(li, inp) {
+    var b = el('button', 'Ambil harga Google Flights'); b.type = 'button';
+    var ket = el('span', '', 'kecil'); ket.setAttribute('role', 'status');
+    var d = (muat().otomatis || {}).google;
+    if (d && d.kunciCari === muat().kunciCari) ket.textContent = keteranganHarga(d);
+    b.addEventListener('click', function () {
+      var q = muat().q; if (!q) return;
+      b.disabled = true; ket.textContent = 'Mengambil harga dari Google Flights…';
+      var p = new URLSearchParams(); ['asal', 'tujuan', 'pergi', 'pulang', 'dewasa', 'anak', 'bayi', 'kelas'].forEach(function (k) { p.set(k, q[k] == null ? '' : String(q[k])); });
+      fetch('api/harga?' + p.toString(), { headers: { 'X-Cek-Harga': '1' }, cache: 'no-store', credentials: 'omit' })
+        .then(function (r) { return r.json().catch(function () { return { ok: false, pesan: 'Jawaban server tidak terbaca. Buka Google Flights manual.' }; }); })
+        .then(function (j) {
+          if (!j || j.ok !== true || typeof j.harga !== 'number' || !(j.harga > 0)) { ket.textContent = (j && j.pesan) || 'Harga tidak tersedia. Buka Google Flights manual.'; return; }
+          inp.value = String(j.harga);
+          var s = muat(); s.harga = s.harga || {}; s.harga.google = j.harga;
+          s.otomatis = { google: { harga: j.harga, maskapai: (j.maskapai || []).slice(0, 3).map(String), berangkat: String(j.berangkat || ''), tiba: String(j.tiba || ''), transit: Number(j.transit) || 0, diambil: String(j.diambil || ''), kunciCari: s.kunciCari } };
+          simpan(s); ket.textContent = keteranganHarga(s.otomatis.google); tampilPeringkat();
+        })
+        .catch(function () { ket.textContent = 'Server harga laptop tidak terhubung. Buka Google Flights manual.'; })
+        .then(function () { b.disabled = false; });
+    });
+    li.appendChild(b); li.appendChild(ket);
+  }
+  function keteranganHarga(d) {
+    return 'Otomatis: ' + C.rupiah(d.harga) + ' total · ' + (d.maskapai.join(', ') || 'maskapai ?') + ' · ' + d.berangkat + '–' + d.tiba +
+      ' · ' + (d.transit ? d.transit + ' transit' : 'langsung') + ' · diambil ' + d.diambil;
+  }
+  if (location.protocol === 'http:' && (location.hostname === '127.0.0.1' || location.hostname === 'localhost')) {
+    fetch('api/sehat', { cache: 'no-store', credentials: 'omit' }).then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (j) { if (j && j.ok === true) { serverHarga = true; if (tautan.length) tampilHasil(); } }).catch(function () { /* bukan server laptop */ });
   }
 
   function tampilPeringkat() {
