@@ -109,8 +109,9 @@
     });
     $('hasil').hidden = false; $('catatan').hidden = false; tampilPeringkat();
     var info = $('infoOtomatis');
-    info.textContent = serverHarga ? 'Harga Google Flights bisa diambil otomatis (satu permintaan per klik, disimpan 10 menit).' : 'Harga otomatis Google Flights hanya tersedia di aplikasi laptop.';
-    info.hidden = false;
+    // P-0186: hanya bila server harga laptop aktif (setelan tersembunyi); bawaan tersembunyi
+    info.textContent = serverHarga ? 'Harga Google Flights bisa diambil otomatis (satu permintaan per klik, disimpan 10 menit).' : '';
+    info.hidden = !serverHarga;
   }
 
   // --- Harga otomatis Google Flights: hanya bila halaman disajikan server laptop (127.0.0.1/localhost) ---
