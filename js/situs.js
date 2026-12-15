@@ -22,11 +22,20 @@
 
   /* Validasi masukan. hariIni: 'YYYY-MM-DD' (zona waktu pengguna). Mengembalikan daftar pesan galat. */
   function validasi(q, hariIni) {
+    var g = galatRute(q).concat(galatTanggal(q, hariIni), galatPenumpang(q));
+    // hasOwnProperty: nama warisan seperti 'constructor' bukan kelas kabin
+    if (!Object.prototype.hasOwnProperty.call(KELAS, q.kelas)) g.push('Kelas kabin tidak dikenal.');
+    return g;
+  }
+  function galatRute(q) {
     var g = [];
     if (!/^[A-Z]{3}$/.test(q.asal || '')) g.push('Kode bandara asal harus 3 huruf IATA, misalnya CGK.');
     if (!/^[A-Z]{3}$/.test(q.tujuan || '')) g.push('Kode bandara tujuan harus 3 huruf IATA, misalnya DPS.');
     if (q.asal && q.asal === q.tujuan) g.push('Bandara asal dan tujuan tidak boleh sama.');
-    var p = urai(q.pergi);
+    return g;
+  }
+  function galatTanggal(q, hariIni) {
+    var g = [], p = urai(q.pergi);
     if (!p) g.push('Tanggal pergi tidak valid.');
     else if (hariIni && iso(p) < hariIni) g.push('Tanggal pergi sudah lewat.');
     if (q.pulang) {
@@ -34,12 +43,15 @@
       if (!r) g.push('Tanggal pulang tidak valid.');
       else if (p && iso(r) < iso(p)) g.push('Tanggal pulang tidak boleh sebelum tanggal pergi.');
     }
-    var a = q.dewasa, c = q.anak, b = q.bayi;
-    if (!(a >= 1 && a <= 9 && a % 1 === 0)) g.push('Penumpang dewasa 1 sampai 9.');
-    if (!(c >= 0 && c <= 8 && c % 1 === 0)) g.push('Penumpang anak 0 sampai 8.');
-    if (!(b >= 0 && b % 1 === 0) || b > a) g.push('Jumlah bayi tidak boleh melebihi jumlah dewasa.');
+    return g;
+  }
+  function bulat(n, min, maks) { return n >= min && n <= maks && n % 1 === 0; }
+  function galatPenumpang(q) {
+    var g = [], a = q.dewasa, c = q.anak, b = q.bayi;
+    if (!bulat(a, 1, 9)) g.push('Penumpang dewasa 1 sampai 9.');
+    if (!bulat(c, 0, 8)) g.push('Penumpang anak 0 sampai 8.');
+    if (!bulat(b, 0, Infinity) || b > a) g.push('Jumlah bayi tidak boleh melebihi jumlah dewasa.');
     if (a + c > 9) g.push('Total penumpang dewasa dan anak paling banyak 9.');
-    if (!KELAS[q.kelas]) g.push('Kelas kabin tidak dikenal.');
     return g;
   }
 
